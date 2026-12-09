@@ -1,0 +1,35 @@
+# secrets
+.env
+*.env.local
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlflow.db
+
+# data (download with scripts/, only small samples are committed)
+data/raw/
+ml/data/*.parquet
+ml/data/*.csv
+!ml/data/.gitkeep
+data/guides/*.pdf
+
+# trained models are rebuilt by ml/train_wildfire.py (small artifacts kept)
+ml/models/*.joblib.tmp
+
+# node
+frontend/node_modules/
+frontend/dist/
+
+# os
+.DS_Store
+Thumbs.db
+tests/test.db
+
+# member packages (shared by zip, not committed)
+_team_packages/
