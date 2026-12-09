@@ -1,0 +1,38 @@
+{
+  "02KF005": {
+    "name": "OTTAWA RIVER AT BRITANNIA",
+    "lat": 45.35124969482422,
+    "lon": -75.82666015625,
+    "flood_level_m": 59.505
+  },
+  "02LA004": {
+    "name": "RIDEAU RIVER AT OTTAWA",
+    "lat": 45.38150024414063,
+    "lon": -75.69696807861328,
+    "flood_level_m": 4.191
+  },
+  "08MF005": {
+    "name": "FRASER RIVER AT HOPE",
+    "lat": 49.38595962524414,
+    "lon": -121.45423889160156,
+    "flood_level_m": 8.47
+  },
+  "05BH004": {
+    "name": "BOW RIVER AT CALGARY",
+    "lat": 51.050270080566406,
+    "lon": -114.05146026611328,
+    "flood_level_m": 2.056
+  },
+  "05OC001": {
+    "name": "RED RIVER AT EMERSON",
+    "lat": 49.00374984741211,
+    "lon": -97.2238311767578,
+    "flood_level_m": 239.336
+  },
+  "05BJ010": {
+    "name": "ELBOW RIVER AT SARCEE BRIDGE",
+    "lat": 50.993499755859375,
+    "lon": -114.16989135742188,
+    "flood_level_m": 27.057
+  }
+}
