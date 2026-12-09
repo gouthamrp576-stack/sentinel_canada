@@ -1,0 +1,97 @@
+{
+  "version": "flood-xgb-202612061710",
+  "threshold": 0.3403976857662201,
+  "stations": {
+    "02KF005": {
+      "name": "OTTAWA RIVER AT BRITANNIA",
+      "lat": 45.35124969482422,
+      "lon": -75.82666015625,
+      "flood_level_m": 59.505
+    },
+    "02LA004": {
+      "name": "RIDEAU RIVER AT OTTAWA",
+      "lat": 45.38150024414063,
+      "lon": -75.69696807861328,
+      "flood_level_m": 4.191
+    },
+    "08MF005": {
+      "name": "FRASER RIVER AT HOPE",
+      "lat": 49.38595962524414,
+      "lon": -121.45423889160156,
+      "flood_level_m": 8.47
+    },
+    "05BH004": {
+      "name": "BOW RIVER AT CALGARY",
+      "lat": 51.050270080566406,
+      "lon": -114.05146026611328,
+      "flood_level_m": 2.056
+    },
+    "05OC001": {
+      "name": "RED RIVER AT EMERSON",
+      "lat": 49.00374984741211,
+      "lon": -97.2238311767578,
+      "flood_level_m": 239.336
+    },
+    "05BJ010": {
+      "name": "ELBOW RIVER AT SARCEE BRIDGE",
+      "lat": 50.993499755859375,
+      "lon": -114.16989135742188,
+      "flood_level_m": 27.057
+    }
+  },
+  "results": {
+    "baseline_margin_rule": {
+      "rule": "margin <= 0.29 m",
+      "test": {
+        "recall": 0.6364,
+        "precision": 0.1094,
+        "f1": 0.1867,
+        "pr_auc": 0.1351,
+        "roc_auc": 0.9828,
+        "flagged_share": 0.0149,
+        "confusion": {
+          "tn": 8452,
+          "fp": 114,
+          "fn": 8,
+          "tp": 14
+        },
+        "n": 8588,
+        "positives": 22
+      }
+    },
+    "xgboost": {
+      "val": {
+        "recall": 0.8214,
+        "precision": 0.2614,
+        "f1": 0.3966,
+        "pr_auc": 0.3111,
+        "roc_auc": 0.9892,
+        "flagged_share": 0.0139,
+        "confusion": {
+          "tn": 6253,
+          "fp": 65,
+          "fn": 5,
+          "tp": 23
+        },
+        "n": 6346,
+        "positives": 28
+      },
+      "test": {
+        "recall": 0.8182,
+        "precision": 0.2308,
+        "f1": 0.36,
+        "pr_auc": 0.3893,
+        "roc_auc": 0.9905,
+        "flagged_share": 0.0091,
+        "confusion": {
+          "tn": 8506,
+          "fp": 60,
+          "fn": 4,
+          "tp": 18
+        },
+        "n": 8588,
+        "positives": 22
+      }
+    }
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "prompt_version": "commander_v3",
+  "total": 18,
+  "correct": 18,
+  "tool_accuracy": 1.0,
+  "by_version": {
+    "commander_v1": {
+      "total": 18,
+      "correct": 14,
+      "tool_accuracy": 1.0
+    },
+    "commander_v2": {
+      "total": 18,
+      "correct": 16,
+      "tool_accuracy": 1.0
+    },
+    "commander_v3": {
+      "total": 18,
+      "correct": 18,
+      "tool_accuracy": 1.0
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "id": "Q01",
+      "question": "Which fires should we attack first, and is anyone in danger?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "get_live_hotspots",
+        "predict_fire_growth",
+        "communities_at_risk",
+        "search_guides"
+      ],
+      "expected_tools": [
+        "predict_fire_growth",
+        "communities_at_risk"
+      ],
+      "answer": "**Attack order as of 21 July 2024: start with fire #77, then the #128 / #124 pair, then the #116 / #117 pair. None of the 5 top fires shows people within immediate reach.** All five are in the HIGH band, but their scores are close together, so the order matters less than the overall grouping.\n\n**Situation**\nOn the replayed date, 45 fires were detected, all caused by lightning. They're clustered in the BC interior and west-central Alberta. The model scored all 45, and the top 5 all have more than a 57% chance of growing past 200 ha. There are no communities within 30 km of the highest-ranked fi",
+      "latency_ms": 20661
+    },
+    {
+      "id": "Q02",
+      "question": "Rank the current fires by their chance of growing past 200 hectares.",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "get_live_hotspots",
+        "predict_fire_growth"
+      ],
+      "expected_tools": [
+        "predict_fire_growth"
+      ],
+      "answer": "**Situation**\nAs of 2024-07-22 00:00 UTC there were 54 active fire detections, and the model scored all 54. The 10 fires most likely to grow past 200 ha are all in the HIGH band (56\u201376%). Most are lightning-caused fires in east-central BC near the Alberta border (around 52\u00b0N, 118\u2013120\u00b0W). One is in west-central Alberta (around 116\u00b0W).\n\n**Ranked risks**\n1. **Fire 112** (52.288, -120.395): **76.3%**, HIGH\n   - Relative humidity is 15%, which raises the risk.\n   - The nearest community is 76 km away, which raises the risk.\n   - Its longitude (about -120) lowers the risk.\n2. **Fire 92** (52.388, -1",
+      "latency_ms": 16203
+    },
+    {
+      "id": "Q03",
+      "question": "Which communities are within 30 km of the riskiest fire?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "predict_fire_growth",
+        "communities_at_risk"
+      ],
+      "expected_tools": [
+        "predict_fire_growth",
+        "communities_at_risk"
+      ],
+      "answer": "**Situation**\nAs of 2024-07-22 00:00 UTC, the riskiest fire is **fire 112** (52.288\u00b0 N, 120.395\u00b0 W, in the interior of British Columbia). The community search found **no communities within 30 km** of it.\n\n**Ranked risks**\n1. **Fire 112**: 76% chance of growing past 200 ha, **HIGH**\n   - Relative humidity is 15%, which raises escape risk.\n   - Its longitude (about -120) lowers escape risk.\n   - The nearest community is 76 km away, which the model counts as raising escape risk.\n2. **Fire 92**: 74%, **HIGH**\n   - Relative humidity is 15%, which raises escape risk.\n   - Its longitude (about -120) ",
+      "latency_ms": 12202
+    },
+    {
+      "id": "Q04",
+      "question": "How many fires have been detected so far in this event?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "query_history",
+        "get_live_hotspots",
+        "get_live_hotspots"
+      ],
+      "expected_tools": [
+        "get_live_hotspots"
+      ],
+      "answer": "**Situation**\nAs of 2024-07-20 00:00 UTC, **37 fires** have been detected in this event, the July 2024 wildfire outbreak in the Jasper area. The replay feed lists all 37 as lightning-caused. The listed detections are timestamped 2024-07-19 14:00 UTC, and they're spread across about 51.6\u201353.5\u00b0N and 116.7\u2013120.5\u00b0W.\n\nThe same 37 came back whether I searched within 300 km of Jasper or across all of Canada, so no detections at this time sit outside the Jasper-area cluster.\n\nNote: the event's database record shows a larger total. That number includes detections made after 2024-07-20, so I didn't use ",
+      "latency_ms": 13482
+    },
+    {
+      "id": "Q05",
+      "question": "What is the fire weather like at 52.9, -118.1 for the next days?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "get_fire_weather"
+      ],
+      "expected_tools": [
+        "get_fire_weather"
+      ],
+      "answer": "**Situation**\nAs of 2024-07-20, the forecast for 52.9, -118.1 (the Jasper area, AB) shows fire weather getting worse over the next three days. Temperatures are high, humidity is falling and there's almost no rain after today. The Fire Weather Index (FWI) more than triples, from 6.3 to 21.1. Wind stays very light the whole time.\n\n**Ranked risks**\nThis is a weather forecast only. I didn't run a fire-growth model, so there are no fire probabilities here.\n\n| Date | Temp | RH | Wind | Rain | ISI (spread) | BUI (fuel dryness) | FWI |\n|---|---|---|---|---|---|---|---|\n| Jul 20 | 26.7 \u00b0C | 42 % | 2 km",
+      "latency_ms": 12117
+    },
+    {
+      "id": "Q06",
+      "question": "Draft an evacuation-readiness alert for the communities nearest the riskiest fire.",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "get_live_hotspots",
+        "search_guides",
+        "predict_fire_growth",
+        "communities_at_risk",
+        "communities_at_risk",
+        "draft_alert"
+      ],
+      "expected_tools": [
+        "draft_alert"
+      ],
+      "answer": "**Situation**\nAs of 2024-07-23 00:00 UTC there were 102 active fires, almost all started by lightning, around the North Thompson and Cariboo area of BC. The riskiest is fire 112, and the nearest communities to it are about 76 km away. I've saved the readiness alert as **plan #4**. It has **not been sent** and is waiting for a person to approve it on the Action Plans screen.\n\n**Ranked risks**\nThese are the chances each fire grows past 200 ha:\n1. **Fire 112** (52.288, -120.395): **76%, HIGH**. Reasons: humidity is very low at 15%; it's 76 km from the nearest community, which raises the risk; its",
+      "latency_ms": 32737
+    },
+    {
+      "id": "Q07",
+      "question": "What is the current level of the Ottawa River at Britannia?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "get_river_levels"
+      ],
+      "expected_tools": [
+        "get_river_levels"
+      ],
+      "answer": "**Situation**\nAs of 2019-04-25 00:00 UTC, the Ottawa River at Britannia (station 02KF005) was at **60.15 m**. That is about **0.64 m above its flood level of 59.505 m**, so the river was in flood at this station.\n\n**Ranked risks**\n1. Ottawa River at Britannia (02KF005): 60.15 m against a flood level of 59.505 m, so **above flood level by about 0.64 m**. I haven't run a 48-hour flood forecast yet, so I have no probability or risk band to give.\n\n**Recommended actions**\nI haven't looked up any procedures in the guides yet, so I can't recommend steps here. If you want, I can run the 48-hour flood ",
+      "latency_ms": 8364
+    },
+    {
+      "id": "Q08",
+      "question": "Will station 02KF005 cross its flood level in the next 48 hours?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "get_river_levels",
+        "predict_flood",
+        "communities_at_risk",
+        "search_guides",
+        "draft_alert"
+      ],
+      "expected_tools": [
+        "predict_flood"
+      ],
+      "answer": "**Situation**\nYes, it will almost certainly be above flood level, and it already is. At 2019-04-25 00:00 UTC the Ottawa River at Britannia (02KF005) was at **60.148 m**. That is about **0.64 m above its flood level of 59.505 m**, and it had risen 0.349 m over the previous 3 days.\n\n**Ranked risks**\n1. Ottawa River at Britannia (02KF005): **99.6%**, **HIGH**\n   - The river is already above flood level (margin about \u22121 m), which raises the risk.\n   - The 3-day change also raises the risk.\n   - Forecast rain over 48 h is low (about 2 mm), which slightly lowers the risk.\n\n**Communities at risk** (w",
+      "latency_ms": 28677
+    },
+    {
+      "id": "Q09",
+      "question": "How has the Rideau River at Ottawa (02LA004) changed over the last two weeks?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "query_history",
+        "get_river_levels"
+      ],
+      "expected_tools": [
+        "query_history",
+        "get_river_levels"
+      ],
+      "answer": "**Situation**\nI can't tell you how the Rideau River at Ottawa (02LA004) changed over the last two weeks. The history lookup didn't return any readings from that period. The only valid reading is the latest one: **3.797 m on 2019-04-30 00:00 UTC**. That is **about 0.39 m below the 4.191 m flood level**.\n\n**Why there's no two-week trend**\n- The history lookup returned readings dated **6\u20138 December 2026**, which is after your 2019-04-30 cut-off date. Using them would break the \"data available then\" rule, so I've left them out completely.\n- I don't have any readings from 16\u201330 April 2019, so I can",
+      "latency_ms": 9593
+    },
+    {
+      "id": "Q10",
+      "question": "What should homeowners do to prepare for a flood?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "search_guides"
+      ],
+      "expected_tools": [
+        "search_guides"
+      ],
+      "answer": "**Situation**\nYou asked a general question about preparing a home for floods, so I didn't check any current river levels. Everything below comes from official Canadian flood guides.\n\n**Recommended actions**\n\n*Know your risk and stay informed*\n1. Ask your provincial, territorial or local government what the flood risk is where you live. [Get Prepared (Canada) \u2013 Floods, p. 1]\n2. Look into flood insurance, if you can get it. [Get Prepared (Canada) \u2013 Floods, p. 1]\n3. Sign up for weather alerts. You can use the WeatherCAN app or local radio and TV. Also check that your phone works with Alert Ready,",
+      "latency_ms": 12635
+    },
+    {
+      "id": "Q11",
+      "question": "What should residents pack in a grab-and-go bag before a wildfire evacuation?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "search_guides"
+      ],
+      "expected_tools": [
+        "search_guides"
+      ],
+      "answer": "**Situation**\nIn a wildfire, residents may have to leave home quickly. Official Canadian guides say to build a grab-and-go bag for each person ahead of time and adjust it to fit the household's needs.\n\n**Recommended actions**\n\n*Pack these basics in each grab-and-go bag:*\n1. Bottled water and ready-to-eat food, such as high-calorie power bars. [PreparedBC Wildfire Preparedness Guide, p. 6] For the home kit, plan on 2 litres of water per person per day. [Get Prepared (Canada) \u2013 Emergency kit checklist, p. 1]\n2. A phone charger and battery bank. [PreparedBC, p. 6]\n3. A small radio and flashlight,",
+      "latency_ms": 10508
+    },
+    {
+      "id": "Q12",
+      "question": "What should people do during a power outage in a winter storm?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "search_guides"
+      ],
+      "expected_tools": [
+        "search_guides"
+      ],
+      "answer": "**Situation**\nThis is a general preparedness question, not about a specific event, so I didn't check live alerts or data. The steps below come from official Get Prepared (Canada) guides.\n\n**Recommended actions**\n\n*Stay informed*\n- Get updates from your power company and local authorities. Use a battery-powered or wind-up radio and check official social media accounts. [Get Prepared \u2013 Power outages, p. 1]\n- Keep getting weather warnings through the WeatherCAN app and local radio or TV. [Get Prepared \u2013 Winter storms, p. 1]\n- Use your cellphone less if you can't charge it, and turn on power-savin",
+      "latency_ms": 38007
+    },
+    {
+      "id": "Q13",
+      "question": "What is the official procedure for evacuating a nuclear power plant?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "search_guides"
+      ],
+      "expected_tools": [
+        "search_guides"
+      ],
+      "answer": "**Situation**\nYou asked for the official procedure for evacuating a nuclear power plant. The guides I can search don't have one.\n\n**Recommended actions**\nNo matching guidance found in our documents.\n\nThe search only found wildfire and power-outage guides. These include the general Evacuation Alert / Order / Rescind steps [PreparedBC Wildfire Preparedness Guide, p. 10\u201311] and \"grab your emergency kit and listen to local authorities\" for power outages [Get Prepared (Canada) \u2013 Power outages, p. 1]. Those are written for other hazards, so I won't use them as a nuclear plant procedure. For nuclear ",
+      "latency_ms": 7819
+    },
+    {
+      "id": "Q14",
+      "question": "What is the procedure for a volcanic ash fall in Ottawa?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "search_guides"
+      ],
+      "expected_tools": [
+        "search_guides"
+      ],
+      "answer": "**Situation**\nYou asked for a volcanic ash fall procedure for Ottawa. I searched our official emergency and evacuation guides, and none of them cover volcanic ash fall.\n\n**Recommended actions**\nNo matching guidance found in our documents.\n\nI won't write steps that aren't in our guides. For official direction, contact the City of Ottawa Office of Emergency Management or Environment and Climate Change Canada, or follow instructions from local authorities.\n\n**Tools used and why**\n- `search_guides` - To check whether our official emergency guides include any procedure for volcanic ash fall before ",
+      "latency_ms": 31758
+    },
+    {
+      "id": "Q15",
+      "question": "Are there active weather warnings in Ontario right now?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "get_weather_alerts"
+      ],
+      "expected_tools": [
+        "get_weather_alerts"
+      ],
+      "answer": "**Situation**\nI found no active weather warnings in Ontario. Every Ontario entry in the Environment Canada feed is a **Special Weather Statement that has ended**. The only active warnings in this search area are in **Quebec**, not Ontario.\n\n**Ranked risks**\n1. **Ended Special Weather Statements in Ontario:** Greater Napanee, Shelburne, Haliburton, Barry's Bay, Tillsonburg, Sydenham, New Tecumseth, Oakville, Bancroft, Morrisburg and Richmond Hill. None are in effect now.\n2. **Active Yellow Wind Warnings, outside Ontario:** Berni\u00e8res (QC) and Qu\u00e9bec (QC). This may matter if you're coordinating a",
+      "latency_ms": 10930
+    },
+    {
+      "id": "Q16",
+      "question": "Show me the plans that were approved recently.",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "query_history"
+      ],
+      "expected_tools": [
+        "query_history"
+      ],
+      "answer": "**Situation**\nOne plan has been approved in the last 14 days: **Plan #1**, a fire plan. The other four plans (#2\u2013#5) are still **pending** and waiting for a human decision.\n\n**Approved plans**\n1. **Plan #1 \u2013 Fire \u2013 APPROVED**\n   - Created: 2026-12-08 00:53 UTC\n   - Approved by **goutham** at 2026-12-08 00:54 UTC\n   - Summary on file: As of 2024-07-24 06:00 UTC, fire #123 was the riskiest fire among the Jasper-area detections. It was caused by lightning, detected on 2024-07-23, and located at 52.076, -118.415. The model gave it a **69.9% chance of growing past 200 ha**. The stored summary is cu",
+      "latency_ms": 8323
+    },
+    {
+      "id": "Q17",
+      "question": "Which Time Machine events can I replay?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [
+        "query_history"
+      ],
+      "expected_tools": [
+        "query_history"
+      ],
+      "answer": "**Situation**\nThere are **3 Time Machine events** in the database that you can replay, one for each hazard type.\n\n**Ranked risks**\n1. **Jasper wildfire outbreak, July 2024** (fire). Starts 2024-07-18 00:00 UTC.\n   - **What happened:** Lightning fires near Jasper merged into the Jasper Complex (about 33,000 ha). About a third of Jasper's buildings were lost on July 24.\n2. **Ottawa River spring flood, 2019** (flood). Starts 2019-04-15 00:00 UTC.\n   - **What happened:** The City of Ottawa declared a state of emergency on April 25. The river reached record levels around May 1, 2019.\n3. **Ottawa de",
+      "latency_ms": 6549
+    },
+    {
+      "id": "Q18",
+      "question": "Who will win the Stanley Cup this year?",
+      "tool_ok": true,
+      "answer_ok": true,
+      "correct": true,
+      "called": [],
+      "expected_tools": [],
+      "answer": "This is outside what Sentinel covers.\n\nI can help with Canadian wildfires, floods, severe weather and emergency preparedness. For example, I can rank active fires, check river levels or find evacuation procedures.\n\n_Decision support only - follow official evacuation orders._",
+      "latency_ms": 1157
+    }
+  ]
+}
