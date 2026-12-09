@@ -1,0 +1,851 @@
+{
+  "version": "wildfire-xgb-202612061708",
+  "data": "wildfire_dataset.csv",
+  "rows": {
+    "train": 87890,
+    "val": 13463,
+    "test": 16229
+  },
+  "threshold": 0.3066,
+  "uncertain_from": 0.0783,
+  "threshold_rule": "highest validation precision with recall >= 0.8",
+  "crew_terms": "Out of 100 fires flagged, about 30 truly grow past 200 ha; the model catches 77% of escaping fires on 2022-2024 data.",
+  "results": {
+    "baseline_fwi_rule": {
+      "rule": "FWI >= 10.0",
+      "val": {
+        "recall": 0.8015,
+        "precision": 0.0757,
+        "f1": 0.1383,
+        "pr_auc": 0.0949,
+        "roc_auc": 0.6385,
+        "flagged_share": 0.6338,
+        "confusion": {
+          "tn": 4770,
+          "fp": 7887,
+          "fn": 160,
+          "tp": 646
+        },
+        "n": 13463,
+        "positives": 806
+      },
+      "test": {
+        "recall": 0.7858,
+        "precision": 0.1215,
+        "f1": 0.2104,
+        "pr_auc": 0.1382,
+        "roc_auc": 0.6022,
+        "flagged_share": 0.6661,
+        "confusion": {
+          "tn": 5061,
+          "fp": 9497,
+          "fn": 358,
+          "tp": 1313
+        },
+        "n": 16229,
+        "positives": 1671
+      }
+    },
+    "baseline_logreg": {
+      "val": {
+        "recall": 0.8002,
+        "precision": 0.1791,
+        "f1": 0.2926,
+        "pr_auc": 0.2993,
+        "roc_auc": 0.8612,
+        "flagged_share": 0.2675,
+        "confusion": {
+          "tn": 9700,
+          "fp": 2957,
+          "fn": 161,
+          "tp": 645
+        },
+        "n": 13463,
+        "positives": 806
+      },
+      "test": {
+        "recall": 0.8462,
+        "precision": 0.2419,
+        "f1": 0.3763,
+        "pr_auc": 0.4003,
+        "roc_auc": 0.8519,
+        "flagged_share": 0.3602,
+        "confusion": {
+          "tn": 10127,
+          "fp": 4431,
+          "fn": 257,
+          "tp": 1414
+        },
+        "n": 16229,
+        "positives": 1671
+      }
+    },
+    "xgboost": {
+      "train": {
+        "recall": 0.9995,
+        "precision": 0.2476,
+        "f1": 0.3969,
+        "pr_auc": 0.6882,
+        "roc_auc": 0.9801,
+        "flagged_share": 0.1956,
+        "confusion": {
+          "tn": 70693,
+          "fp": 12937,
+          "fn": 2,
+          "tp": 4258
+        },
+        "n": 87890,
+        "positives": 4260
+      },
+      "val": {
+        "recall": 0.8002,
+        "precision": 0.2302,
+        "f1": 0.3575,
+        "pr_auc": 0.3426,
+        "roc_auc": 0.8885,
+        "flagged_share": 0.2081,
+        "confusion": {
+          "tn": 10500,
+          "fp": 2157,
+          "fn": 161,
+          "tp": 645
+        },
+        "n": 13463,
+        "positives": 806
+      },
+      "test": {
+        "recall": 0.7714,
+        "precision": 0.2958,
+        "f1": 0.4277,
+        "pr_auc": 0.4234,
+        "roc_auc": 0.8645,
+        "flagged_share": 0.2685,
+        "confusion": {
+          "tn": 11490,
+          "fp": 3068,
+          "fn": 382,
+          "tp": 1289
+        },
+        "n": 16229,
+        "positives": 1671
+      },
+      "params": {
+        "n_estimators": 245,
+        "max_depth": 8,
+        "learning_rate": 0.044243506328415616,
+        "subsample": 0.9155079979515449,
+        "colsample_bytree": 0.5126405216986286,
+        "min_child_weight": 4.768682589437689,
+        "reg_lambda": 4.491986314618266,
+        "scale_pos_weight": 19.631455399061032
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "Distance to nearest community (km)",
+      "mean_abs_shap": 0.8898
+    },
+    {
+      "feature": "Latitude",
+      "mean_abs_shap": 0.7146
+    },
+    {
+      "feature": "Longitude",
+      "mean_abs_shap": 0.4184
+    },
+    {
+      "feature": "Lightning-caused",
+      "mean_abs_shap": 0.3509
+    },
+    {
+      "feature": "Day of year",
+      "mean_abs_shap": 0.244
+    },
+    {
+      "feature": "Human-caused",
+      "mean_abs_shap": 0.2186
+    },
+    {
+      "feature": "Relative humidity (%)",
+      "mean_abs_shap": 0.1986
+    },
+    {
+      "feature": "Buildup Index",
+      "mean_abs_shap": 0.1264
+    },
+    {
+      "feature": "Drought Code",
+      "mean_abs_shap": 0.1253
+    },
+    {
+      "feature": "Duff Moisture Code",
+      "mean_abs_shap": 0.1248
+    },
+    {
+      "feature": "Temperature (\u00b0C)",
+      "mean_abs_shap": 0.1208
+    },
+    {
+      "feature": "Fine Fuel Moisture Code",
+      "mean_abs_shap": 0.1197
+    },
+    {
+      "feature": "Fire Weather Index",
+      "mean_abs_shap": 0.1049
+    },
+    {
+      "feature": "Initial Spread Index",
+      "mean_abs_shap": 0.0997
+    },
+    {
+      "feature": "Rain in past 3 days (mm)",
+      "mean_abs_shap": 0.0859
+    },
+    {
+      "feature": "Wind speed (km/h)",
+      "mean_abs_shap": 0.0748
+    },
+    {
+      "feature": "Month",
+      "mean_abs_shap": 0.0401
+    }
+  ],
+  "examples": [
+    {
+      "kind": "true_positive",
+      "fire_id": "ZF062-23",
+      "date": "2023-07-30",
+      "agency": "NT",
+      "final_size_ha": 2700.0,
+      "probability": 0.972,
+      "reasons": [
+        {
+          "feature": "Latitude",
+          "value": 65.16,
+          "impact": 1.593,
+          "text": "Latitude = 65 \u2192 raises escape risk"
+        },
+        {
+          "feature": "Distance to nearest community (km)",
+          "value": 309.36,
+          "impact": 1.324,
+          "text": "Distance to nearest community (km) = 309 \u2192 raises escape risk"
+        },
+        {
+          "feature": "Longitude",
+          "value": -109.82,
+          "impact": 0.431,
+          "text": "Longitude = -110 \u2192 raises escape risk"
+        }
+      ]
+    },
+    {
+      "kind": "false_negative",
+      "fire_id": "2023CA009",
+      "date": "2023-08-02",
+      "agency": "YT",
+      "final_size_ha": 3939.56,
+      "probability": 0.307,
+      "reasons": [
+        {
+          "feature": "Latitude",
+          "value": 61.77,
+          "impact": 1.29,
+          "text": "Latitude = 62 \u2192 raises escape risk"
+        },
+        {
+          "feature": "Lightning-caused",
+          "value": 0.0,
+          "impact": -1.014,
+          "text": "Lightning-caused = no \u2192 lowers escape risk"
+        },
+        {
+          "feature": "Relative humidity (%)",
+          "value": 53.0,
+          "impact": -0.304,
+          "text": "Relative humidity (%) = 53 \u2192 lowers escape risk"
+        }
+      ]
+    },
+    {
+      "kind": "true_negative",
+      "fire_id": "GWF-015-2024",
+      "date": "2024-04-09",
+      "agency": "AB",
+      "final_size_ha": 0.01,
+      "probability": 0.04,
+      "reasons": [
+        {
+          "feature": "Latitude",
+          "value": 54.94,
+          "impact": -0.82,
+          "text": "Latitude = 55 \u2192 lowers escape risk"
+        },
+        {
+          "feature": "Longitude",
+          "value": -118.26,
+          "impact": -0.816,
+          "text": "Longitude = -118 \u2192 lowers escape risk"
+        },
+        {
+          "feature": "Lightning-caused",
+          "value": 0.0,
+          "impact": -0.526,
+          "text": "Lightning-caused = no \u2192 lowers escape risk"
+        }
+      ]
+    }
+  ],
+  "error_analysis": {
+    "missed_escapes": 382,
+    "caught_escapes": 1289,
+    "recall_by_cause": [
+      {
+        "cause": "human",
+        "count": 105,
+        "recall": 0.181
+      },
+      {
+        "cause": "lightning",
+        "count": 1472,
+        "recall": 0.82
+      },
+      {
+        "cause": "unknown",
+        "count": 94,
+        "recall": 0.67
+      }
+    ],
+    "recall_by_agency": [
+      {
+        "src_agency": "AB",
+        "count": 149,
+        "recall": 0.463
+      },
+      {
+        "src_agency": "BC",
+        "count": 377,
+        "recall": 0.573
+      },
+      {
+        "src_agency": "MB",
+        "count": 110,
+        "recall": 0.882
+      },
+      {
+        "src_agency": "NL",
+        "count": 21,
+        "recall": 0.857
+      },
+      {
+        "src_agency": "NT",
+        "count": 250,
+        "recall": 0.976
+      },
+      {
+        "src_agency": "ON",
+        "count": 82,
+        "recall": 0.72
+      },
+      {
+        "src_agency": "PC",
+        "count": 51,
+        "recall": 0.725
+      },
+      {
+        "src_agency": "QC",
+        "count": 245,
+        "recall": 0.849
+      },
+      {
+        "src_agency": "SK",
+        "count": 245,
+        "recall": 0.898
+      },
+      {
+        "src_agency": "YT",
+        "count": 137,
+        "recall": 0.883
+      }
+    ],
+    "recall_by_month": [
+      {
+        "month": 4,
+        "count": 11,
+        "recall": 0.182
+      },
+      {
+        "month": 5,
+        "count": 145,
+        "recall": 0.483
+      },
+      {
+        "month": 6,
+        "count": 410,
+        "recall": 0.841
+      },
+      {
+        "month": 7,
+        "count": 823,
+        "recall": 0.843
+      },
+      {
+        "month": 8,
+        "count": 235,
+        "recall": 0.685
+      },
+      {
+        "month": 9,
+        "count": 35,
+        "recall": 0.486
+      },
+      {
+        "month": 10,
+        "count": 12,
+        "recall": 0.0
+      }
+    ],
+    "recall_by_distance_km": [
+      {
+        "dist_band": "25-75",
+        "count": 584,
+        "recall": 0.663
+      },
+      {
+        "dist_band": "75-150",
+        "count": 590,
+        "recall": 0.902
+      },
+      {
+        "dist_band": "<25",
+        "count": 157,
+        "recall": 0.223
+      },
+      {
+        "dist_band": ">150",
+        "count": 340,
+        "recall": 0.985
+      }
+    ],
+    "missed_examples": [
+      {
+        "nfdbfireid": "2023-G92498",
+        "src_agency": "BC",
+        "date": "2023-07-31",
+        "cause": "lightning",
+        "fwi": "0.10000000149011612",
+        "wind": "5.5",
+        "rh": "77.0",
+        "size_ha": "275054.7",
+        "proba": "0.25487438"
+      },
+      {
+        "nfdbfireid": "HWF036",
+        "src_agency": "AB",
+        "date": "2023-05-03",
+        "cause": "unknown",
+        "fwi": "23.200000762939453",
+        "wind": "17.0",
+        "rh": "22.399999618530273",
+        "size_ha": "203022.0",
+        "proba": "0.048888832"
+      },
+      {
+        "nfdbfireid": "EWF031",
+        "src_agency": "AB",
+        "date": "2023-05-04",
+        "cause": "lightning",
+        "fwi": "24.799999237060547",
+        "wind": "4.0",
+        "rh": "22.0",
+        "size_ha": "201913.0",
+        "proba": "0.17651848"
+      },
+      {
+        "nfdbfireid": "20231080344",
+        "src_agency": "QC",
+        "date": "2023-06-02",
+        "cause": "lightning",
+        "fwi": "17.0",
+        "wind": "19.0",
+        "rh": "24.0",
+        "size_ha": "143833.0429",
+        "proba": "0.22903924"
+      },
+      {
+        "nfdbfireid": "SWF063",
+        "src_agency": "AB",
+        "date": "2023-05-04",
+        "cause": "lightning",
+        "fwi": "12.300000190734863",
+        "wind": "7.0",
+        "rh": "27.0",
+        "size_ha": "123670.0",
+        "proba": "0.046630822"
+      },
+      {
+        "nfdbfireid": "HWF-061-2024",
+        "src_agency": "AB",
+        "date": "2024-07-01",
+        "cause": "lightning",
+        "fwi": "4.099999904632568",
+        "wind": "2.5999999046325684",
+        "rh": "49.20000076293945",
+        "size_ha": "106250.0",
+        "proba": "0.18991645"
+      },
+      {
+        "nfdbfireid": "HWF030",
+        "src_agency": "AB",
+        "date": "2023-05-02",
+        "cause": "unknown",
+        "fwi": "25.100000381469727",
+        "wind": "11.0",
+        "rh": "21.0",
+        "size_ha": "96582.2",
+        "proba": "0.16866818"
+      },
+      {
+        "nfdbfireid": "23BN-VERMETTE",
+        "src_agency": "SK",
+        "date": "2023-04-29",
+        "cause": "human",
+        "fwi": "9.699999809265137",
+        "wind": "11.699999809265137",
+        "rh": "37.0",
+        "size_ha": "88446.0",
+        "proba": "0.19516827"
+      },
+      {
+        "nfdbfireid": "RWF034",
+        "src_agency": "AB",
+        "date": "2023-05-04",
+        "cause": "lightning",
+        "fwi": "24.799999237060547",
+        "wind": "4.0",
+        "rh": "22.0",
+        "size_ha": "87492.0",
+        "proba": "0.20884904"
+      },
+      {
+        "nfdbfireid": "SLK33",
+        "src_agency": "ON",
+        "date": "2023-06-05",
+        "cause": "lightning",
+        "fwi": "0.5",
+        "wind": "11.399999618530273",
+        "rh": "80.0",
+        "size_ha": "62378.0",
+        "proba": "0.2567026"
+      }
+    ]
+  },
+  "pr_curve_val": [
+    {
+      "recall": 1.0,
+      "precision": 0.06,
+      "threshold": 0.0
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.061,
+      "threshold": 0.001
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.062,
+      "threshold": 0.001
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.063,
+      "threshold": 0.001
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.064,
+      "threshold": 0.001
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.065,
+      "threshold": 0.001
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.066,
+      "threshold": 0.002
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.068,
+      "threshold": 0.002
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.069,
+      "threshold": 0.003
+    },
+    {
+      "recall": 1.0,
+      "precision": 0.07,
+      "threshold": 0.003
+    },
+    {
+      "recall": 0.999,
+      "precision": 0.071,
+      "threshold": 0.004
+    },
+    {
+      "recall": 0.999,
+      "precision": 0.073,
+      "threshold": 0.005
+    },
+    {
+      "recall": 0.999,
+      "precision": 0.074,
+      "threshold": 0.005
+    },
+    {
+      "recall": 0.999,
+      "precision": 0.076,
+      "threshold": 0.006
+    },
+    {
+      "recall": 0.999,
+      "precision": 0.078,
+      "threshold": 0.007
+    },
+    {
+      "recall": 0.999,
+      "precision": 0.079,
+      "threshold": 0.008
+    },
+    {
+      "recall": 0.998,
+      "precision": 0.081,
+      "threshold": 0.01
+    },
+    {
+      "recall": 0.998,
+      "precision": 0.083,
+      "threshold": 0.011
+    },
+    {
+      "recall": 0.995,
+      "precision": 0.084,
+      "threshold": 0.012
+    },
+    {
+      "recall": 0.994,
+      "precision": 0.086,
+      "threshold": 0.014
+    },
+    {
+      "recall": 0.989,
+      "precision": 0.088,
+      "threshold": 0.016
+    },
+    {
+      "recall": 0.988,
+      "precision": 0.09,
+      "threshold": 0.018
+    },
+    {
+      "recall": 0.986,
+      "precision": 0.092,
+      "threshold": 0.02
+    },
+    {
+      "recall": 0.986,
+      "precision": 0.095,
+      "threshold": 0.022
+    },
+    {
+      "recall": 0.985,
+      "precision": 0.097,
+      "threshold": 0.025
+    },
+    {
+      "recall": 0.983,
+      "precision": 0.1,
+      "threshold": 0.028
+    },
+    {
+      "recall": 0.98,
+      "precision": 0.103,
+      "threshold": 0.031
+    },
+    {
+      "recall": 0.98,
+      "precision": 0.106,
+      "threshold": 0.034
+    },
+    {
+      "recall": 0.975,
+      "precision": 0.109,
+      "threshold": 0.038
+    },
+    {
+      "recall": 0.974,
+      "precision": 0.112,
+      "threshold": 0.042
+    },
+    {
+      "recall": 0.973,
+      "precision": 0.116,
+      "threshold": 0.047
+    },
+    {
+      "recall": 0.97,
+      "precision": 0.119,
+      "threshold": 0.052
+    },
+    {
+      "recall": 0.967,
+      "precision": 0.123,
+      "threshold": 0.059
+    },
+    {
+      "recall": 0.962,
+      "precision": 0.127,
+      "threshold": 0.065
+    },
+    {
+      "recall": 0.958,
+      "precision": 0.131,
+      "threshold": 0.071
+    },
+    {
+      "recall": 0.949,
+      "precision": 0.135,
+      "threshold": 0.078
+    },
+    {
+      "recall": 0.943,
+      "precision": 0.14,
+      "threshold": 0.088
+    },
+    {
+      "recall": 0.933,
+      "precision": 0.144,
+      "threshold": 0.097
+    },
+    {
+      "recall": 0.924,
+      "precision": 0.149,
+      "threshold": 0.108
+    },
+    {
+      "recall": 0.916,
+      "precision": 0.154,
+      "threshold": 0.12
+    },
+    {
+      "recall": 0.901,
+      "precision": 0.159,
+      "threshold": 0.132
+    },
+    {
+      "recall": 0.887,
+      "precision": 0.165,
+      "threshold": 0.147
+    },
+    {
+      "recall": 0.875,
+      "precision": 0.172,
+      "threshold": 0.162
+    },
+    {
+      "recall": 0.867,
+      "precision": 0.18,
+      "threshold": 0.18
+    },
+    {
+      "recall": 0.857,
+      "precision": 0.188,
+      "threshold": 0.2
+    },
+    {
+      "recall": 0.847,
+      "precision": 0.198,
+      "threshold": 0.224
+    },
+    {
+      "recall": 0.831,
+      "precision": 0.208,
+      "threshold": 0.25
+    },
+    {
+      "recall": 0.815,
+      "precision": 0.219,
+      "threshold": 0.277
+    },
+    {
+      "recall": 0.793,
+      "precision": 0.231,
+      "threshold": 0.312
+    },
+    {
+      "recall": 0.758,
+      "precision": 0.24,
+      "threshold": 0.347
+    },
+    {
+      "recall": 0.73,
+      "precision": 0.253,
+      "threshold": 0.384
+    },
+    {
+      "recall": 0.692,
+      "precision": 0.266,
+      "threshold": 0.433
+    },
+    {
+      "recall": 0.651,
+      "precision": 0.28,
+      "threshold": 0.485
+    },
+    {
+      "recall": 0.612,
+      "precision": 0.299,
+      "threshold": 0.541
+    },
+    {
+      "recall": 0.556,
+      "precision": 0.316,
+      "threshold": 0.602
+    },
+    {
+      "recall": 0.486,
+      "precision": 0.328,
+      "threshold": 0.656
+    },
+    {
+      "recall": 0.432,
+      "precision": 0.358,
+      "threshold": 0.707
+    },
+    {
+      "recall": 0.359,
+      "precision": 0.387,
+      "threshold": 0.771
+    },
+    {
+      "recall": 0.269,
+      "precision": 0.421,
+      "threshold": 0.831
+    },
+    {
+      "recall": 0.161,
+      "precision": 0.458,
+      "threshold": 0.893
+    },
+    {
+      "recall": 0.045,
+      "precision": 0.621,
+      "threshold": 0.949
+    }
+  ]
+}
